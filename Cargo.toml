@@ -10,7 +10,7 @@ authors = ["Terakomari <im.terakomari@icloud.com>"]
 repository = "https://github.com/TerakomariGandesblood/my-crates"
 
 [workspace.dependencies]
-opencc-sys = { version = "0.6.0", path = "./crates/opencc-sys" }
+opencc-sys = { version = "0.6.1", path = "./crates/opencc-sys" }
 
 # https://github.com/dtolnay/anyhow
 anyhow = { version = "1.0.105", default-features = false, features = ["std"] }

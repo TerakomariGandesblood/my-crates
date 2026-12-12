@@ -7,4 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1](https://github.com/TerakomariGandesblood/my-crates/compare/run-script-rs-v0.1.0...run-script-rs-v0.1.1) - 2026-12-12
+
+### <!-- 0 -->🚀 Features
+
+- add opencc
+
 ## [0.1.0](https://github.com/TerakomariGandesblood/my-crates/releases/tag/run-script-rs-v0.1.0) - 2026-12-12

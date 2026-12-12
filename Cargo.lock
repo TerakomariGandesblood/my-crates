@@ -741,7 +741,7 @@ dependencies = [
 
 [[package]]
 name = "init-tracing-rs"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "bon",
@@ -993,7 +993,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "opencc-rs"
-version = "0.6.3"
+version = "0.6.4"
 dependencies = [
  "libc",
  "opencc-sys",
@@ -1007,7 +1007,7 @@ dependencies = [
 
 [[package]]
 name = "opencc-sys"
-version = "0.6.0+1.4.1"
+version = "0.6.1+1.4.1"
 dependencies = [
  "bindgen",
  "cmake",
@@ -1298,7 +1298,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "run-script-rs"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "bon",
