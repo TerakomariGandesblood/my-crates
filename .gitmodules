@@ -1,0 +1,3 @@
+[submodule "crates/opencc-sys/OpenCC"]
+path = crates/opencc-sys/OpenCC
+url = https://github.com/BYVoid/OpenCC

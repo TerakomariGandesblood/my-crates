@@ -11,8 +11,8 @@ documentation = "https://docs.rs/init-tracing-rs"
 keywords = ["tracing", "OpenTelemetry"]
 categories = ["development-tools::debugging"]
 
-[lints]
-workspace = true
+[lints.rust]
+unsafe_code = "deny"
 
 [dependencies]
 anyhow.workspace = true

@@ -1,0 +1,25 @@
+[package]
+name = "opencc-rs"
+version = "0.6.3"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "OpenCC bindings for Rust"
+documentation = "https://docs.rs/opencc-sys"
+keywords = ["opencc", "chinese", "traditional"]
+categories = ["external-ffi-bindings"]
+
+[dependencies]
+opencc-sys.workspace = true
+
+libc.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true
+testresult.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -11,8 +11,8 @@ documentation = "https://docs.rs/run-script-rs"
 keywords = ["shell", "script"]
 categories = ["command-line-utilities"]
 
-[lints]
-workspace = true
+[lints.rust]
+unsafe_code = "deny"
 
 [dependencies]
 thiserror.workspace = true

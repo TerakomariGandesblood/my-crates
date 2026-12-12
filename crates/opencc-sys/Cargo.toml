@@ -1,0 +1,22 @@
+[package]
+name = "opencc-sys"
+version = "0.6.0+1.4.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "OpenCC bindings for Rust"
+documentation = "https://docs.rs/opencc-sys"
+keywords = ["opencc", "chinese", "traditional"]
+categories = ["external-ffi-bindings"]
+exclude = ["OpenCC/plugins/jieba"]
+links = "opencc"
+build = "build.rs"
+
+[dependencies]
+link-cplusplus.workspace = true
+
+[build-dependencies]
+cmake.workspace = true
+bindgen.workspace = true
