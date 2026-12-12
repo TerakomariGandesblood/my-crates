@@ -1,0 +1,94 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+authors = ["Terakomari <im.terakomari@icloud.com>"]
+repository = "https://github.com/TerakomariGandesblood/my-crates"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.dependencies]
+# https://github.com/dtolnay/anyhow
+anyhow = { version = "1.0.105", default-features = false, features = ["std"] }
+# https://github.com/dtolnay/thiserror
+thiserror = { version = "2.0.21", default-features = false, features = ["std"] }
+# https://github.com/BurntSushi/jiff/tree/master/crates/jiff
+jiff = { version = "1.1.1", default-features = false, features = [
+  "std",
+  "tz-system",
+  "tz-fat",
+  "tzdb-bundle-platform",
+  "tzdb-zoneinfo",
+  "perf-inline",
+] }
+# https://github.com/tokio-rs/tokio/tree/master/tokio
+tokio = { version = "1.54.2", default-features = false, features = [
+  "process",
+  "time",
+] }
+# https://github.com/hsivonen/encoding_rs
+encoding_rs = { version = "0.8.44", default-features = false, features = [
+  "alloc",
+] }
+# https://github.com/jzombie/rust-line-ending
+line-ending = { version = "1.6.0", default-features = false, features = [
+  "std",
+] }
+# https://github.com/Stebalien/tempfile
+tempfile = { version = "3.27.0", default-features = false, features = [
+  "getrandom",
+] }
+# https://github.com/microsoft/windows-rs/tree/master/crates/libs/sys
+windows-sys = { version = "0.101.0", default-features = false, features = [
+  "Win32_System_Threading",
+] }
+# https://github.com/harryfei/which-rs
+which = { version = "8.0.7", default-features = false, features = ["real-sys"] }
+# https://github.com/elastio/bon/tree/master/bon
+bon = { version = "3.10.3", default-features = false, features = ["std"] }
+# https://github.com/servo/rust-url/tree/main/url
+url = { version = "2.5.9", default-features = false, features = ["std"] }
+# https://github.com/clap-rs/clap-verbosity-flag
+clap-verbosity-flag = { version = "3.0.4", default-features = false }
+# https://github.com/zkat/supports-color
+supports-color = { version = "3.0.2", default-features = false }
+# https://github.com/tokio-rs/tracing/tree/main/tracing
+tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+# https://github.com/tokio-rs/tracing/tree/main/tracing-subscriber
+tracing-subscriber = { version = "0.3.23", default-features = false, features = [
+  "std",
+  "env-filter",
+  "fmt",
+  "ansi",
+  "registry",
+  "json",
+  "tracing-log",
+  "smallvec",
+] }
+# https://github.com/tokio-rs/tracing/tree/main/tracing-appender
+tracing-appender = { version = "0.2.5", default-features = false }
+# https://github.com/tokio-rs/tracing-opentelemetry
+tracing-opentelemetry = { version = "0.34.0", default-features = false, features = [
+  "tracing-log",
+] }
+# https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry
+opentelemetry = { version = "0.33.1", default-features = false, features = [
+  "trace",
+] }
+# https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-sdk
+opentelemetry_sdk = { version = "0.33.1", default-features = false, features = [
+  "trace",
+] }
+# https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-otlp
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = [
+  "trace",
+  "grpc-tonic",
+  "zstd-tonic",
+] }
+# https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-semantic-conventions
+opentelemetry-semantic-conventions = { version = "0.33.1", default-features = false }

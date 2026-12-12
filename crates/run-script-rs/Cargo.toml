@@ -1,0 +1,43 @@
+[package]
+name = "run-script-rs"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Run a shell script asynchronously and collect its process output"
+documentation = "https://docs.rs/run-script-rs"
+keywords = ["shell", "script"]
+categories = ["command-line-utilities"]
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tokio.workspace = true
+line-ending.workspace = true
+tempfile.workspace = true
+bon.workspace = true
+
+encoding_rs = { workspace = true, optional = true }
+
+[target.'cfg(windows)'.dependencies]
+which.workspace = true
+windows-sys.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+tokio = { workspace = true, features = [
+    "macros",
+    "test-util",
+    "rt-multi-thread",
+] }
+
+[target.'cfg(windows)'.dev-dependencies]
+# https://github.com/hsivonen/codepage
+codepage = { version = "0.1.3", default-features = false }
+
+[features]
+default = ["encoding_rs"]
