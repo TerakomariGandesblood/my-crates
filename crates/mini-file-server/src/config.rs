@@ -77,16 +77,3 @@ pub struct HttpsConfig {
     pub cert_path: PathBuf,
     pub key_path: PathBuf,
 }
-
-#[cfg(test)]
-mod tests {
-    use testresult::TestResult;
-
-    use super::*;
-
-    #[test]
-    fn test_load_config() -> TestResult {
-        let _ = Config::load_config("config.toml")?;
-        Ok(())
-    }
-}

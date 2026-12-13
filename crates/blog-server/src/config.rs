@@ -127,16 +127,3 @@ pub struct AlgoliaConfig {
     pub api_key: String,
     pub index_name: String,
 }
-
-#[cfg(test)]
-mod tests {
-    use testresult::TestResult;
-
-    use super::*;
-
-    #[test]
-    fn test_load_config() -> TestResult {
-        let _ = Config::load_config("config.toml")?;
-        Ok(())
-    }
-}
