@@ -18,7 +18,7 @@ async fn main() -> Result<()> {
     let options = LogOptions::builder()
         .rust_log(config.server.rust_log.clone())
         .file_layer(true)
-        .max_log_files(180)
+        .max_log_files(30)
         .log_directory(PathBuf::from("logs"));
 
     let options = if let Some(trace_endpoint) = &config.server.trace_endpoint {
