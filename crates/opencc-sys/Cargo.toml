@@ -1,6 +1,6 @@
 [package]
 name = "opencc-sys"
-version = "0.6.0+1.4.1"
+version = "0.6.1+1.4.1"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
