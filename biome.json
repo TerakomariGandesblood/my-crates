@@ -1,6 +1,6 @@
 {
 	"files": {
-		"includes": ["**", "!CHANGELOG.md", "!crates/opencc-sys/OpenCC"]
+		"includes": ["**", "!**/CHANGELOG.md", "!crates/opencc-sys/OpenCC"]
 	},
 	"vcs": {
 		"enabled": true,
