@@ -50,7 +50,7 @@ pub fn router(config: &Config) -> Result<Router> {
 
     let trace_layer = TraceLayer::new_for_http()
         .make_span_with(|request: &Request<Body>| {
-            let span = tracing::info_span!(
+            let span = tracing::debug_span!(
                 "request",
                 version = field::debug(request.version()),
                 otel.name = format!("{} {}", request.method(), request.uri().path()),
@@ -76,7 +76,7 @@ pub fn router(config: &Config) -> Result<Router> {
             );
             span.record("http.response.header", field::debug(response.headers()));
 
-            tracing::info!(parent: span, "finished processing request");
+            tracing::debug!(parent: span, "finished processing request");
         });
 
     let client_ip_layer = middleware::from_fn(async |request: extract::Request, next: Next| {
