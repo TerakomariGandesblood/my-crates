@@ -1,4 +1,5 @@
 certs/
 uploads/
+logs/
 config.toml
 *.log
