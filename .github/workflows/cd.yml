@@ -3,9 +3,6 @@ name: CD
 permissions: {}
 
 on:
-  push:
-    tags:
-      - 'mini-file-server-v*'
   workflow_dispatch:
 
 jobs:
