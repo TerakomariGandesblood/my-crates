@@ -1,0 +1,4 @@
+certs/
+uploads/
+config.toml
+*.log

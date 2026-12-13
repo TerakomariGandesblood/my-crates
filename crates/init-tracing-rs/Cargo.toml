@@ -11,8 +11,8 @@ documentation = "https://docs.rs/init-tracing-rs"
 keywords = ["tracing", "OpenTelemetry"]
 categories = ["development-tools::debugging"]
 
-[lints.rust]
-unsafe_code = "deny"
+[lints]
+workspace = true
 
 [dependencies]
 anyhow.workspace = true
@@ -44,15 +44,9 @@ clap = { version = "4.6.10", default-features = false, features = [
     "wrap_help",
 ] }
 # https://github.com/tokio-rs/tokio/tree/master/tokio
-tokio = { version = "1.54.2", default-features = false, features = [
-    "macros",
-    "rt-multi-thread",
-] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 # https://github.com/tokio-rs/tracing/tree/main/tracing
-tracing = { version = "0.1.44", default-features = false, features = [
-    "std",
-    "attributes",
-] }
+tracing = { workspace = true, features = ["attributes"] }
 
 [features]
 default = []

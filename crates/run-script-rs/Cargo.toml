@@ -11,21 +11,21 @@ documentation = "https://docs.rs/run-script-rs"
 keywords = ["shell", "script"]
 categories = ["command-line-utilities"]
 
-[lints.rust]
-unsafe_code = "deny"
+[lints]
+workspace = true
 
 [dependencies]
 thiserror.workspace = true
-tokio.workspace = true
 line-ending.workspace = true
 tempfile.workspace = true
 bon.workspace = true
+tokio = { workspace = true, features = ["process", "time"] }
 
 encoding_rs = { workspace = true, optional = true }
 
 [target.'cfg(windows)'.dependencies]
 which.workspace = true
-windows-sys.workspace = true
+windows-sys = { workspace = true, features = ["Win32_System_Threading"] }
 
 [dev-dependencies]
 anyhow.workspace = true

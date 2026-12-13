@@ -14,6 +14,8 @@ exclude = ["OpenCC/plugins/jieba"]
 links = "opencc"
 build = "build.rs"
 
+[lints]
+
 [dependencies]
 link-cplusplus.workspace = true
 

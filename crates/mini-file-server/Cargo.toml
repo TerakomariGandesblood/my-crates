@@ -1,0 +1,61 @@
+[package]
+name = "mini-file-server"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "File upload and download server"
+documentation = "https://docs.rs/mini-file-server"
+keywords = ["server", "http"]
+categories = ["command-line-utilities"]
+
+[lints]
+workspace = true
+
+[dependencies]
+init-tracing-rs = { workspace = true, features = ["opentelemetry"] }
+
+anyhow.workspace = true
+ipnet.workspace = true
+serde.workspace = true
+toml.workspace = true
+uuid.workspace = true
+walkdir.workspace = true
+futures-util.workspace = true
+sanitize-filename.workspace = true
+mimalloc.workspace = true
+axum-serde.workspace = true
+axum-client-ip.workspace = true
+axum-server.workspace = true
+
+jiff = { workspace = true, features = ["serde"] }
+url = { workspace = true, features = ["serde"] }
+tokio = { workspace = true, features = [
+    "fs",
+    "io-util",
+    "signal",
+    "macros",
+    "rt-multi-thread",
+] }
+tokio-util = { workspace = true, features = ["io"] }
+tracing = { workspace = true, features = ["attributes"] }
+axum = { workspace = true, features = ["matched-path", "multipart"] }
+axum-extra = { workspace = true, features = ["file-stream"] }
+tower = { workspace = true, features = ["load-shed", "limit"] }
+tower-http = { workspace = true, features = [
+    "util",
+    "catch-panic",
+    "compression-full",
+    "csrf",
+    "decompression-full",
+    "on-early-drop",
+    "request-id",
+    "timeout",
+    "trace",
+    "sensitive-headers",
+] }
+
+[dev-dependencies]
+testresult.workspace = true
