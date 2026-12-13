@@ -5,7 +5,8 @@ permissions: {}
 on:
   push:
     tags:
-      - mini-file-server-v[0-9]+.*
+      - 'mini-file-server-v*'
+  workflow_dispatch:
 
 jobs:
   upload-assets:
