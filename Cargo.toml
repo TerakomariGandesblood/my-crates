@@ -172,3 +172,5 @@ tower-http = { version = "0.7.1", default-features = false }
 sanitize-filename = { version = "0.6.0", default-features = false }
 # https://github.com/purpleprotocol/mimalloc_rust
 mimalloc = { version = "0.1.52", default-features = false }
+# https://github.com/kornelski/rust_urlencoding
+urlencoding = { version = "2.1.3", default-features = false }

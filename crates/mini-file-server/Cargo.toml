@@ -29,6 +29,7 @@ mimalloc.workspace = true
 axum-serde.workspace = true
 axum-client-ip.workspace = true
 axum-server.workspace = true
+urlencoding.workspace = true
 
 jiff = { workspace = true, features = ["serde"] }
 url = { workspace = true, features = ["serde"] }

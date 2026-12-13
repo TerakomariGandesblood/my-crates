@@ -260,9 +260,12 @@ async fn file_stream(
                 anyhow::anyhow!("File not found: `{e}`"),
             )
         })?;
+    let file_size = file.metadata().await?.len();
 
     let stream = ReaderStream::new(file);
-    let file_stream_resp = FileStream::new(stream).file_name(file_name);
+    let file_stream_resp = FileStream::new(stream)
+        .file_name(urlencoding::encode(&file_name))
+        .content_size(file_size);
 
     Ok(file_stream_resp.into_response())
 }
