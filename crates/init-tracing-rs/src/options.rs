@@ -28,6 +28,10 @@ pub struct LogOptions {
     #[builder(default = 0)]
     pub max_log_files: usize,
 
+    /// Whether to use zoned date-times instead of UTC timestamps in log output.
+    #[builder(default = false)]
+    pub zoned_date_time: bool,
+
     /// Optional fallback filter directive, for example `"my_crate=debug"`.
     ///
     /// The `RUST_LOG` environment variable takes precedence when present.

@@ -9,7 +9,7 @@ mod options;
 
 use std::{env, fs, io};
 
-use jiff::Timestamp;
+use jiff::{Timestamp, ZonedDateTime};
 #[cfg(feature = "opentelemetry")]
 use opentelemetry_sdk::Resource;
 #[cfg(feature = "opentelemetry")]
@@ -54,7 +54,7 @@ pub fn init_log(options: LogOptions) -> Result<LogGuard, Error> {
         let (stderr_writer, stderr_guard) = tracing_appender::non_blocking(io::stderr());
         let stderr_layer = fmt::Layer::new()
             .with_writer(stderr_writer)
-            .with_timer(JiffTimer)
+            .with_timer(JiffTimer::new(options.zoned_date_time))
             .with_ansi(supports_color::on(Stream::Stderr).is_some());
 
         (Some(stderr_layer), Some(stderr_guard))
@@ -78,7 +78,7 @@ pub fn init_log(options: LogOptions) -> Result<LogGuard, Error> {
         let file_layer = fmt::Layer::new()
             .json()
             .with_writer(file_writer)
-            .with_timer(JiffTimer)
+            .with_timer(JiffTimer::new(options.zoned_date_time))
             .with_ansi(false);
 
         (Some(file_layer), Some(file_guard))
@@ -167,11 +167,23 @@ fn service_name() -> Result<String, Error> {
     Ok(service_name)
 }
 
-struct JiffTimer;
+struct JiffTimer {
+    zoned_date_time: bool,
+}
+
+impl JiffTimer {
+    fn new(zoned_date_time: bool) -> Self {
+        Self { zoned_date_time }
+    }
+}
 
 impl FormatTime for JiffTimer {
     fn format_time(&self, w: &mut Writer<'_>) -> std::fmt::Result {
-        write!(w, "{}", Timestamp::now())
+        if self.zoned_date_time {
+            write!(w, "{}", ZonedDateTime::now())
+        } else {
+            write!(w, "{}", Timestamp::now())
+        }
     }
 }
 
