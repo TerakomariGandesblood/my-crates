@@ -4,11 +4,11 @@
 //! Configure the desired outputs with [`LogOptions`], then keep the returned
 //! [`LogGuard`] alive for as long as the application needs to emit logs.
 
+mod error;
 mod options;
 
 use std::{env, fs, io};
 
-use anyhow::Result;
 use jiff::Timestamp;
 #[cfg(feature = "opentelemetry")]
 use opentelemetry_sdk::Resource;
@@ -25,6 +25,7 @@ use tracing_subscriber::{EnvFilter, fmt};
 #[cfg(feature = "opentelemetry")]
 pub use url::Url;
 
+pub use crate::error::Error;
 pub use crate::options::{LogOptions, Verbosity};
 
 /// Installs the global tracing subscriber using the supplied options.
@@ -41,7 +42,7 @@ pub use crate::options::{LogOptions, Verbosity};
 ///
 /// Returns an error if the log directory or file appender cannot be created,
 /// or if OpenTelemetry initialization fails.
-pub fn init_log(options: LogOptions) -> Result<LogGuard> {
+pub fn init_log(options: LogOptions) -> Result<LogGuard, Error> {
     let filter_layer = EnvFilter::try_from_default_env().unwrap_or(
         options
             .rust_log
@@ -155,7 +156,7 @@ impl Drop for LogGuard {
     }
 }
 
-fn service_name() -> Result<String> {
+fn service_name() -> Result<String, Error> {
     let service_name = env::current_exe()?
         .file_stem()
         .unwrap()
@@ -175,7 +176,7 @@ impl FormatTime for JiffTimer {
 }
 
 #[cfg(feature = "opentelemetry")]
-fn init_tracer_provider(endpoint: &Url) -> Result<SdkTracerProvider> {
+fn init_tracer_provider(endpoint: &Url) -> Result<SdkTracerProvider, Error> {
     use opentelemetry_otlp::{
         OTEL_EXPORTER_OTLP_TIMEOUT_DEFAULT, Protocol, SpanExporter, WithExportConfig,
     };
@@ -199,7 +200,7 @@ fn init_tracer_provider(endpoint: &Url) -> Result<SdkTracerProvider> {
 }
 
 #[cfg(feature = "opentelemetry")]
-fn resource() -> Result<Resource> {
+fn resource() -> Result<Resource, Error> {
     use opentelemetry::KeyValue;
     use opentelemetry_sdk::Resource;
     use opentelemetry_semantic_conventions::SCHEMA_URL;

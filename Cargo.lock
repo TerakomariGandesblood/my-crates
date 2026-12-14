@@ -1196,6 +1196,7 @@ dependencies = [
  "opentelemetry-semantic-conventions",
  "opentelemetry_sdk",
  "supports-color",
+ "thiserror",
  "tokio",
  "tracing",
  "tracing-appender",

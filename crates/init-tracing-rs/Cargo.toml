@@ -15,7 +15,7 @@ categories = ["development-tools::debugging"]
 workspace = true
 
 [dependencies]
-anyhow.workspace = true
+thiserror.workspace = true
 bon.workspace = true
 jiff.workspace = true
 tracing.workspace = true
@@ -32,6 +32,9 @@ opentelemetry-otlp = { workspace = true, optional = true }
 opentelemetry-semantic-conventions = { workspace = true, optional = true }
 
 [dev-dependencies]
+anyhow.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+tracing = { workspace = true, features = ["attributes"] }
 # https://github.com/clap-rs/clap
 clap = { version = "4.6.10", default-features = false, features = [
     "std",
@@ -43,10 +46,7 @@ clap = { version = "4.6.10", default-features = false, features = [
     "derive",
     "wrap_help",
 ] }
-# https://github.com/tokio-rs/tokio/tree/master/tokio
-tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
-# https://github.com/tokio-rs/tracing/tree/main/tracing
-tracing = { workspace = true, features = ["attributes"] }
+
 
 [features]
 default = []
