@@ -4,7 +4,7 @@ members = ["crates/*"]
 
 [workspace.package]
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "MIT OR Apache-2.0"
 authors = ["Terakomari <im.terakomari@icloud.com>"]
 repository = "https://github.com/TerakomariGandesblood/my-crates"
@@ -19,7 +19,7 @@ opencc-sys = { version = "0.6.1", path = "./crates/opencc-sys", default-features
 # https://github.com/dtolnay/anyhow
 anyhow = { version = "1.0.105", default-features = false, features = ["std"] }
 # https://github.com/dtolnay/thiserror
-thiserror = { version = "2.0.21", default-features = false, features = ["std"] }
+thiserror = { version = "2.0.24", default-features = false, features = ["std"] }
 # https://github.com/BurntSushi/jiff/tree/master/crates/jiff
 jiff = { version = "1.1.1", default-features = false, features = [
   "std",
@@ -30,7 +30,7 @@ jiff = { version = "1.1.1", default-features = false, features = [
   "perf-inline",
 ] }
 # https://github.com/tokio-rs/tokio/tree/master/tokio
-tokio = { version = "1.54.2", default-features = false }
+tokio = { version = "1.55.0", default-features = false }
 # https://github.com/tokio-rs/tokio/tree/master/tokio-util
 tokio-util = { version = "0.7.20", default-features = false }
 # https://github.com/hsivonen/encoding_rs
@@ -50,7 +50,7 @@ windows-sys = { version = "0.101.0", default-features = false }
 # https://github.com/harryfei/which-rs
 which = { version = "8.0.7", default-features = false, features = ["real-sys"] }
 # https://github.com/elastio/bon/tree/master/bon
-bon = { version = "3.10.3", default-features = false, features = ["std"] }
+bon = { version = "3.11.0", default-features = false, features = ["std"] }
 # https://github.com/servo/rust-url/tree/main/url
 url = { version = "2.5.9", default-features = false, features = ["std"] }
 # https://github.com/clap-rs/clap-verbosity-flag
@@ -58,9 +58,9 @@ clap-verbosity-flag = { version = "3.0.4", default-features = false }
 # https://github.com/zkat/supports-color
 supports-color = { version = "3.0.2", default-features = false }
 # https://github.com/tokio-rs/tracing/tree/main/tracing
-tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 # https://github.com/tokio-rs/tracing/tree/main/tracing-subscriber
-tracing-subscriber = { version = "0.3.23", default-features = false, features = [
+tracing-subscriber = { version = "0.3.24", default-features = false, features = [
   "std",
   "env-filter",
   "fmt",
@@ -71,7 +71,7 @@ tracing-subscriber = { version = "0.3.23", default-features = false, features = 
   "smallvec",
 ] }
 # https://github.com/tokio-rs/tracing/tree/main/tracing-appender
-tracing-appender = { version = "0.2.5", default-features = false }
+tracing-appender = { version = "0.2.6", default-features = false }
 # https://github.com/tokio-rs/tracing-opentelemetry
 tracing-opentelemetry = { version = "0.34.0", default-features = false, features = [
   "tracing-log",
@@ -93,7 +93,7 @@ opentelemetry-otlp = { version = "0.33.1", default-features = false, features = 
 # https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-semantic-conventions
 opentelemetry-semantic-conventions = { version = "0.33.1", default-features = false }
 # https://github.com/rust-lang/libc
-libc = { version = "0.2.191", default-features = false, features = ["std"] }
+libc = { version = "0.2.192", default-features = false, features = ["std"] }
 # https://github.com/rust-pretty-assertions/rust-pretty-assertions/blob/main/pretty_assertions
 pretty_assertions = { version = "1.4.1", default-features = false, features = [
   "std",
@@ -137,7 +137,7 @@ axum = { version = "0.8.9", default-features = false, features = [
   "tracing",
 ] }
 # https://github.com/tokio-rs/axum/blob/main/axum-extra
-axum-extra = { version = "0.12.6", default-features = false, features = [
+axum-extra = { version = "0.12.7", default-features = false, features = [
   "tracing",
 ] }
 # https://github.com/gengteng/axum-serde
@@ -157,10 +157,9 @@ futures-util = { version = "0.3.34", default-features = false, features = [
   "std",
 ] }
 # https://github.com/uuid-rs/uuid
-uuid = { version = "1.29.3", default-features = false, features = [
+uuid = { version = "1.30.0", default-features = false, features = [
   "std",
   "v4",
-  "fast-rng",
 ] }
 # https://github.com/BurntSushi/walkdir
 walkdir = { version = "3.1.1", default-features = false }
@@ -170,8 +169,8 @@ tower = { version = "0.5.3", default-features = false }
 tower-http = { version = "0.7.1", default-features = false }
 # https://github.com/kardeiz/sanitize-filename
 sanitize-filename = { version = "0.6.0", default-features = false }
-# https://github.com/purpleprotocol/mimalloc_rust
-mimalloc = { version = "0.1.52", default-features = false }
+# https://github.com/microsoft/mimalloc/tree/main3/contrib/rust
+mimalloc = { version = "3.7.3", default-features = false }
 # https://github.com/kornelski/rust_urlencoding
 urlencoding = { version = "2.1.3", default-features = false }
 # https://github.com/seanmonstar/reqwest
