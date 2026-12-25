@@ -13,7 +13,7 @@ repository = "https://github.com/TerakomariGandesblood/my-crates"
 unsafe_code = "deny"
 
 [workspace.dependencies]
-init-tracing-rs = { version = "0.2.0", path = "./crates/init-tracing-rs", default-features = false }
+init-tracing-rs = { version = "0.2.1", path = "./crates/init-tracing-rs", default-features = false }
 opencc-sys = { version = "0.6.1", path = "./crates/opencc-sys", default-features = false }
 
 # https://github.com/dtolnay/anyhow
